@@ -114,10 +114,11 @@ export function HarvestPayDashboard() {
   // Action feedback
   const [submitting, setSubmitting] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
+  const [nowSec, setNowSec] = useState(0);
 
   useEffect(() => {
     setMounted(true);
+    setNowSec(Math.floor(Date.now() / 1000));
     const savedMint = window.localStorage.getItem("harvestpay_demo_mint");
     if (savedMint) setMintInput(savedMint);
     const savedProgram = window.localStorage.getItem("harvestpay_program_id");
